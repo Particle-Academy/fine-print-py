@@ -42,6 +42,9 @@ packages = ["src/fine_print"]
 [tool.pytest.ini_options]
 # `pythonpath` rather than an editable install: the suite runs on a bare
 # checkout with nothing but pytest, as `npm test` does for the Node port.
-pythonpath = ["src"]
+#
+# The shared fixture loader is on the path from the fancy-conformance checkout
+# beside this repository (CI sets PYTHONPATH to its own checkout instead).
+pythonpath = ["src", "../fancy-conformance/python/src"]
 testpaths = ["tests"]
 addopts = "-ra"

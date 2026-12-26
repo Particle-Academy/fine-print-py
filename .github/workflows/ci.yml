@@ -135,6 +135,16 @@ jobs:
           path: .php-fine-print
           persist-credentials: false
 
+      # The TAG this suite pins (PINNED_SUITE_VERSION in tests/test_conformance.py),
+      # never `main`. A test fails if this ref and the pin disagree.
+      - name: Check out fancy-conformance (pinned)
+        uses: actions/checkout@v7
+        with:
+          repository: Particle-Academy/fancy-conformance
+          ref: v0.69.0
+          path: .fancy-conformance
+          persist-credentials: false
+
       - name: Install
         run: |
           python -m pip install --upgrade pip
@@ -144,3 +154,5 @@ jobs:
         run: python -m pytest
         env:
           FINE_PRINT_PHP_SRC: ${{ github.workspace }}/.php-fine-print/src
+          FANCY_CONFORMANCE_ROOT: ${{ github.workspace }}/.fancy-conformance
+          PYTHONPATH: ${{ github.workspace }}/.fancy-conformance/python/src

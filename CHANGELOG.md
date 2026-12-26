@@ -16,6 +16,10 @@ promising otherwise until 1.0.
 
 ### Changed
 
+- Tests: the shared `fine-print/php-semantics` suite from `fancy-conformance` now
+  runs here for the 6 rows that apply to a reader. The writer rows (84 there, and
+  all of `writer-model` and `writer-bytes`) are printed as skipped, because this
+  package has no writer. Test-only; nothing to do.
 - **CI: the lab-certificate gate verifies against the lab's rotated key list.**
   The lab's first signing key is retired: certificates it already issued still
   verify, and nothing new it signs ever can. Consumers do nothing.

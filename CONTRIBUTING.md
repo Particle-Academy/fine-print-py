@@ -22,8 +22,11 @@ the harvested corpus and requires equal results.
 is LiftPoint's Python engine, which replaces pdfplumber's `extract_words`).
 This reverses the plan's writer-first order. The writer (phase W), the
 renderer (X1 to X4) and page serving (S) are still to come; the plan is the
-envelope's `.ai/plans/fine-print-ports.md`. The writer conformance rows below
-(`writer-model`, `writer-bytes`) are not run yet: there is no writer to run.
+envelope's `.ai/plans/fine-print-ports.md`. `tests/test_conformance.py` runs the
+shared rows below that apply to a reader (`validUtf8` in `php-semantics`) and
+prints the rest as skipped with the reason: there is no writer to run. Port a
+function and move its name from `NOT_PORTED` to `PORTED` in the same commit.
+The suite version is `PINNED_SUITE_VERSION`: move it with the CI checkout `ref`.
 
 ## The reader (0.1.0)
 
