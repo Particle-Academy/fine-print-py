@@ -1,4 +1,4 @@
-"""Per-word boxes, as PHP 0.7.0 defines them (WordsTest), on PHP's fixtures.
+"""Per-word boxes, as PHP 0.9.0 defines them (WordsTest), on PHP's fixtures.
 
 ``{text, x0, x1, top, bottom}`` in points on the DISPLAYED page: origin at the
 crop box's top-left after /Rotate, top and bottom measured down. The box runs

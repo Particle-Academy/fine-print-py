@@ -16,6 +16,12 @@ promising otherwise until 1.0.
 
 ### Changed
 
+- **The reader now matches PHP fine-print 0.9.0** (`version()["phpReference"]`),
+  up from 0.7.0. PHP changed only its writer in between, so no result changes.
+  The parity corpus was harvested again from the 0.9.0 suite: 826 PDFs, 60 of
+  them new, including files with incremental updates and signing fields.
+  Nothing to do.
+- Tests: the fancy-conformance pin moved from 0.69.0 to 0.70.0 (dev-only). No runtime change; nothing to do.
 - Tests: the shared `fine-print/php-semantics` suite from `fancy-conformance` now
   runs here for the 6 rows that apply to a reader. The writer rows (84 there, and
   all of `writer-model` and `writer-bytes`) are printed as skipped, because this

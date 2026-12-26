@@ -12,7 +12,7 @@ policy, backports) live in the envelope's `RULES.md` and are never copied here.
 ## What this is
 
 `fancy-fine-print` (import `fine_print`): the Python port of PHP
-`particle-academy/fine-print`. **Its reader is a port of fine-print 0.7.0's**
+`particle-academy/fine-print`. **Its reader is a port of fine-print 0.9.0's**
 (`PHP_REFERENCE` in `src/fine_print/__init__.py`), and parity is a test
 result, not a claim: `tests/test_parity_php.py` runs PHP and this port over
 the harvested corpus and requires equal results.

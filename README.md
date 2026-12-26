@@ -38,14 +38,14 @@ Python 3.11 or later. Install as `fancy-fine-print`, import as `fine_print`.
 
 ## Parity with PHP
 
-This package reproduces **PHP fine-print 0.7.0**'s reader
+This package reproduces **PHP fine-print 0.9.0**'s reader
 (`fine_print.version()` says so). Parity is a test result, not a claim:
 `tests/test_parity_php.py` runs PHP fine-print and this port over the same
-801 PDFs, harvested from PHP's own test suite (every file PHP's tests open,
+826 PDFs, harvested from PHP's own test suite (every file PHP's tests open,
 with the limits they open it under), through six read variants, and requires
 the results to be equal: text, findings, notices, refusals and messages
 exactly, words and page geometry within 1e-6 pt. CI runs it on Linux and
-Windows against the PHP checkout pinned at `v0.7.0`, and a missing PHP fails
+Windows against the PHP checkout pinned at `v0.9.0`, and a missing PHP fails
 the run.
 
 The agent-facing texts are PHP's verbatim, including the redaction notice that

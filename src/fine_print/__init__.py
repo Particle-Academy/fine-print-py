@@ -20,7 +20,7 @@ from .limits import Limits
 VERSION = "0.1.0"
 
 #: The PHP fine-print release whose READER this port reproduces.
-PHP_REFERENCE = "0.7.0"
+PHP_REFERENCE = "0.9.0"
 
 __version__ = VERSION
 __all__ = [
