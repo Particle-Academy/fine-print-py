@@ -24,7 +24,7 @@ import fine_print as fp
 from fine_print import _php
 
 #: Moved deliberately, together with the checkout ref in .github/workflows/ci.yml.
-PINNED_SUITE_VERSION = "0.70.0"
+PINNED_SUITE_VERSION = "0.71.0"
 
 SEMANTICS = "fine-print/php-semantics"
 
