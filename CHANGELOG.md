@@ -16,6 +16,7 @@ promising otherwise until 1.0.
 
 ### Changed
 
+- Tests: the fancy-conformance pin moved from 0.71.0 to 0.72.0 (dev-only). No runtime change; nothing to do.
 - Tests: the fancy-conformance pin moved from 0.70.0 to 0.71.0 (dev-only). No runtime change; nothing to do.
 - **The reader now matches PHP fine-print 0.9.0** (`version()["phpReference"]`),
   up from 0.7.0. PHP changed only its writer in between, so no result changes.
