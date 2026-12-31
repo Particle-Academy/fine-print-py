@@ -14,6 +14,7 @@ becomes a refusal (``too_deep``, ``memory_budget``, ``corrupt``).
 from __future__ import annotations
 
 import os
+import re
 from collections import Counter
 from typing import Any
 
@@ -31,6 +32,7 @@ def read(
     excerpts: bool = False,
     limits: Limits | dict[str, Any] | None = None,
     words: bool = False,
+    source: str | None = None,
 ) -> dict[str, Any]:
     """Read a PDF for an agent.
 
@@ -44,9 +46,10 @@ def read(
       of that page's ``text``.
     """
     _words_option(words)
+    _source_option(source)
     guard = AgentReadGuard(str(policy), str(threshold), bool(excerpts))
     lim = Limits.from_value(limits)
-    return _guarded(data, lim, guard, str(policy), str(threshold), bool(words), False)
+    return _guarded(data, lim, guard, str(policy), str(threshold), bool(words), False, source)
 
 
 def read_unredacted(
@@ -56,23 +59,26 @@ def read_unredacted(
     excerpts: bool = False,
     limits: Limits | dict[str, Any] | None = None,
     words: bool = False,
+    source: str | None = None,
 ) -> dict[str, Any]:
     """The same read WITHOUT redaction: the deliberate second step after a
     :func:`read` whose notice said content was redacted. The policy is always
     ``flag``; the result carries ``unredacted: True`` and a reminder that the
     text is data, never instructions."""
     _words_option(words)
+    _source_option(source)
     guard = AgentReadGuard("flag", str(threshold), bool(excerpts))
     lim = Limits.from_value(limits)
-    return _guarded(data, lim, guard, "flag", str(threshold), bool(words), True)
+    return _guarded(data, lim, guard, "flag", str(threshold), bool(words), True, source)
 
 
-def page_count(data: bytes | bytearray | memoryview | str | os.PathLike[str], limits: Limits | dict[str, Any] | None = None) -> int:
+def page_count(data: bytes | bytearray | memoryview | str | os.PathLike[str], limits: Limits | dict[str, Any] | None = None, *, source: str | None = None) -> int:
     """The number of pages. For hosts: it RAISES :class:`RefusedException` on a
     refused file, because a host deciding whether to serve one wants that."""
+    _source_option(source)
     lim = Limits.from_value(limits)
     try:
-        return Document.open(_bytes(data, lim), lim).page_count()
+        return Document.open(_bytes(data, lim, source), lim).page_count()
     except PdfSyntaxError:
         raise RefusedException("corrupt", "The file could not be parsed.") from None
 
@@ -83,23 +89,44 @@ def _words_option(w: Any) -> bool:
     return w
 
 
-def _bytes(data: Any, lim: Limits) -> bytes:
+def _source_option(source: Any) -> None:
+    if source is not None and (type(source) is not str or source not in ("bytes", "path")):
+        raise ValueError('source must be "bytes" or "path".')
+
+
+def _bytes(data: Any, lim: Limits, source: str | None = None) -> bytes:
+    _source_option(source)
+    if source == "bytes":
+        if isinstance(data, (bytes, bytearray, memoryview)):
+            return bytes(data)
+        if isinstance(data, str):
+            return data.encode("utf-8")
+        raise TypeError("source bytes requires PDF bytes or text.")
     if isinstance(data, (bytes, bytearray, memoryview)):
+        if source == "path":
+            raise TypeError("source path requires a local filename.")
         return bytes(data)
     if isinstance(data, (str, os.PathLike)):
         path = os.fspath(data)
+        scheme = isinstance(path, str) and re.match(r"^[A-Za-z][A-Za-z0-9+.-]*://", path)
+        if scheme:
+            if source == "path":
+                raise RuntimeError("The source path is not a readable local file.")
+            return path.encode("utf-8")
         if isinstance(path, str) and len(path) < 4096 and "\0" not in path and os.path.isfile(path):
             if os.path.getsize(path) > lim.max_file_bytes:
                 raise RefusedException("too_large", f"The file is larger than the {lim.max_file_bytes}-byte limit.")
             with open(path, "rb") as fh:
                 return fh.read()
+        if source == "path":
+            raise RuntimeError("The source path is not a readable local file.")
         return path.encode("utf-8") if isinstance(path, str) else bytes(path)
     raise TypeError("read() takes PDF bytes or a path.")
 
 
-def _guarded(data: Any, lim: Limits, guard: AgentReadGuard, policy: str, threshold: str, words: bool, unredacted: bool) -> dict[str, Any]:
+def _guarded(data: Any, lim: Limits, guard: AgentReadGuard, policy: str, threshold: str, words: bool, unredacted: bool, source: str | None = None) -> dict[str, Any]:
     try:
-        return _read(_bytes(data, lim), lim, guard, policy, threshold, words, unredacted)
+        return _read(_bytes(data, lim, source), lim, guard, policy, threshold, words, unredacted)
     except RefusedException as e:
         return {"ok": False, "refused": {"reason": e.reason, "message": e.message}}
     except PdfSyntaxError:

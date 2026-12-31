@@ -32,9 +32,9 @@ def test_read_returns_php_s_shape() -> None:
 
 
 def test_the_options_are_php_s_and_no_others() -> None:
-    assert list(inspect.signature(fp.read).parameters) == ["data", "policy", "threshold", "excerpts", "limits", "words"]
+    assert list(inspect.signature(fp.read).parameters) == ["data", "policy", "threshold", "excerpts", "limits", "words", "source"]
     # read_unredacted cannot be talked back into redacting: it has no policy.
-    assert list(inspect.signature(fp.read_unredacted).parameters) == ["data", "threshold", "excerpts", "limits", "words"]
+    assert list(inspect.signature(fp.read_unredacted).parameters) == ["data", "threshold", "excerpts", "limits", "words", "source"]
     with pytest.raises(ValueError, match="Unknown policy"):
         fp.read(pdf(), policy="ignore")
     with pytest.raises(ValueError, match="Unknown threshold"):

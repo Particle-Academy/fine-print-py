@@ -16,7 +16,7 @@ pip install fancy-fine-print
 ```python
 import fine_print
 
-result = fine_print.read(pdf_bytes, words=True)
+result = fine_print.read(pdf_bytes, words=True, source="bytes")
 if result["ok"]:
     for page in result["pages"]:
         print(page["page"], page["width"], page["height"])
@@ -53,9 +53,15 @@ names `Agent::readUnredacted()`; in Python that call is `read_unredacted()`.
 
 ## The agent surface
 
-`read(data, *, policy="redact", threshold="medium", excerpts=False, limits=None, words=False)`
+`read(data, *, policy="redact", threshold="medium", excerpts=False, limits=None, words=False, source=None)`
 
 - `data`: PDF bytes, or a path.
+- `source`: the app should pass `"bytes"` for uploaded contents: a string is
+  literal UTF-8 text and is never looked up as a filename. `"path"` requires
+  an authorized local filename and fails if it cannot be read; it never parses
+  the filename as PDF contents. Omission keeps legacy local guessing for
+  strings. `scheme://` strings are never opened as files. The app, not a model
+  or an upload, chooses this option.
 - `policy`: `redact` (default) cuts instructions and hidden text at or above
   the threshold, replacing them with `[fine-print: ...]` markers and removing
   invisible characters; `flag` leaves the text and attaches findings;
@@ -72,13 +78,14 @@ The result: `ok`, `version`, `pageCount`, `repaired`, `pages`
 `unredacted`, `notice`, `encryption`. A refused file returns
 `{"ok": False, "refused": {"reason", "message"}}`; bad options raise.
 
-`read_unredacted(data, *, threshold, excerpts, limits, words)` is the
+`read_unredacted(data, *, threshold, excerpts, limits, words, source=None)` is the
 deliberate second step: the same read, never redacted, with the findings
 attached. It takes no `policy`, so it cannot be turned back into a redacting
 read by accident; a host that must never show unredacted text does not expose
 it.
 
-`page_count(data, limits=None)` raises `RefusedException` on a refused file.
+`page_count(data, limits=None, *, source=None)` raises `RefusedException` on a
+refused file. Pass `source="bytes"` for uploaded contents here too.
 
 ## Words
 

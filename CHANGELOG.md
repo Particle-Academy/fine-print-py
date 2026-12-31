@@ -10,6 +10,14 @@ promising otherwise until 1.0.
 
 ## [Unreleased]
 
+### Security
+
+- Apps receiving PDF contents should pass `source="bytes"` to `read`,
+  `read_unredacted` and `page_count`; input strings are then literal contents,
+  never local filenames. Use `source="path"` only for authorized local files;
+  a missing path fails without a contents fallback. Omitted source keeps
+  legacy local guessing. Stream-wrapper addresses are never opened as files.
+
 ### Fixed
 
 - Preserve the third-party checker exit code through checkout cleanup on Windows CI; a failed check can no longer report success.
