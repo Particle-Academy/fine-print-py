@@ -12,7 +12,7 @@ pip install fancy-fine-print
 
 - Install as `fancy-fine-print`, **import as `fine_print`**.
 - **Python:** `>=3.11`. Zero runtime dependencies.
-- **Reader only** (0.1.0). There is no writer or renderer yet; to write PDFs,
+- **Reader only** (0.2.0). There is no writer or renderer yet; to write PDFs,
   use the PHP package `particle-academy/fine-print`.
 
 ## Find it on the Fancy MCP server

@@ -6,7 +6,7 @@ against prompt injection, with every hostile-input guard of the PHP reference.
 Zero runtime dependencies: the standard library only, including our own RC4
 and AES.
 
-**Status: 0.1.0, pre-1.0, reader only.** There is no writer and no renderer
+**Status: 0.2.0, pre-1.0, reader only.** There is no writer and no renderer
 yet; they follow. Pre-1.0, a minor release may change the API.
 
 ```

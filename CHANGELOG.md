@@ -10,13 +10,17 @@ promising otherwise until 1.0.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-31
+
 ### Security
 
-- Apps receiving PDF contents should pass `source="bytes"` to `read`,
-  `read_unredacted` and `page_count`; input strings are then literal contents,
-  never local filenames. Use `source="path"` only for authorized local files;
-  a missing path fails without a contents fallback. Omitted source keeps
-  legacy local guessing. Stream-wrapper addresses are never opened as files.
+- **An app can now say whether an input is contents or a file name.** A string given to `read()` could be either,
+  and the package guessed, so contents that somebody sent, and that are really the name of a file, were read as
+  that file. The new option `source` ends the guess: `source="bytes"` never looks at the disk, `source="path"`
+  opens a local file and fails when it is not there. `read_unredacted()` and `page_count()` take it too.
+  **Consumer action:** pass `source="bytes"` wherever the contents come from an upload, a user or a model:
+  `read(contents, source="bytes")`. Nothing to do where you pass a file name of your own.
+- **An address such as `https://...` is never opened as a file**, with or without the option.
 
 ### Fixed
 

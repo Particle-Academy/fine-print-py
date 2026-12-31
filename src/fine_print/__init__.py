@@ -17,7 +17,7 @@ from .exceptions import REASONS, RefusedException
 from .limits import Limits
 
 #: This package's own version. Independent of PHP's (plan decision D10).
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 #: The PHP fine-print release whose READER this port reproduces.
 PHP_REFERENCE = "0.9.0"

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fancy-fine-print"
-version = "0.1.0"
+version = "0.2.0"
 description = "Zero-dependency PDF reader for agentic docs: text in reading order, per-word boxes, and an agent-read guard against prompt injection. The Python port of PHP particle-academy/fine-print's reader (parity with 0.9.0, tested against PHP itself). Reader only; the writer and renderer follow."
 readme = "README.md"
 license = { file = "LICENSE" }

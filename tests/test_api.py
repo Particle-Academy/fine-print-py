@@ -63,7 +63,7 @@ def test_the_host_surface() -> None:
 
 
 def test_reports_the_php_release_it_matches() -> None:
-    assert fp.version() == {"version": "0.1.0", "phpReference": "0.9.0"}
+    assert fp.version() == {"version": "0.2.0", "phpReference": "0.9.0"}
 
 
 def test_nothing_in_src_can_execute_follow_or_fetch() -> None:
